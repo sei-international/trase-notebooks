@@ -1,6 +1,6 @@
 # Notebooks on Trase's public data
 
-These notebooks query the Trase data shared at [public.deforestationfree.com](https://public.deforestationfree.com/index.html), with DuckDB. Open them in Google Colab to run them in your browser, with nothing to install.
+These notebooks query the Trase data shared at [public.deforestationfree.com](https://data.trase.earth/index.html), with DuckDB. Open them in Google Colab to run them in your browser, with nothing to install.
 
 | Notebook | What it shows | |
 |---|---|---|
@@ -27,9 +27,9 @@ The notebooks attach the Trase catalog, read-only, over HTTPS:
 import duckdb
 
 con = duckdb.connect()
-con.execute("ATTACH 'ducklake:https://public.deforestationfree.com/trase.ducklake' AS trase (READ_ONLY)")
+con.execute("ATTACH 'ducklake:https://data.trase.earth/trase.ducklake' AS trase (READ_ONLY)")
 ```
 
-Each dataset, one commodity in one country in one version, is a schema such as `indonesia_wood_pulp_v3_2_0`. [public.deforestationfree.com](https://public.deforestationfree.com/index.html) describes its tables and columns and links its methodology.
+Each dataset, one commodity in one country in one version, is a schema such as `indonesia_wood_pulp_v3_2_0`. [public.deforestationfree.com](https://data.trase.earth/index.html) describes its tables and columns and links its methodology.
 
 > **Demo.** public.deforestationfree.com is a trial of a new way of sharing Trase data. It may be incomplete, and may change or go away. For the official Trase data, go to [trase.earth](https://trase.earth).
